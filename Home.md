@@ -11,7 +11,7 @@ In ogni caso, saranno approfondite nei prossimi paragrafi.
 
 # Logica server-side
 Lato server è in esecuzione un Thread, denominato Game, incaricato di gestire la logica del gioco. Essendo i turni del Poker composti da fasi differenti fra loro è molto intuitivo modellare il match mediante un automa a stati finiti. <br>
-Per tale thread, si è deciso quindi di adottare lo [State pattern](https://en.wikipedia.org/wiki/State_pattern) in modo da integrare la logica dell'automa. <br>
+Per tale thread, si è deciso quindi di adottare lo [State pattern](https://en.wikipedia.org/wiki/State_pattern) in modo da integrare in stile OOP la logica dell'automa. <br>
 Prima di commentare il funzionamento generale dell'automa è opportuno elencare, con un breve commento, tutti gli stati di cui è composto:
 
 * _StartGame_: è lo stato iniziale. Si occupa di configurare il match e informare i giocatori che il match può iniziare;
