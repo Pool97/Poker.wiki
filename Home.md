@@ -10,10 +10,14 @@ Quelle implementate in questo progetto sono la **Fixed Limit**, molto praticata 
 In ogni caso, saranno approfondite nei prossimi paragrafi. 
 
 # Logica server-side
-Lato server è in esecuzione un Thread, denominato **Game**, incaricato di gestire la logica del gioco. Essendo i turni del Poker composti da fasi differenti fra loro è molto intuitivo modellare il match mediante un automa a stati finiti. <br>
-Per tale thread, si è deciso quindi di adottare lo [State pattern](https://en.wikipedia.org/wiki/State_pattern) in modo da integrare in stile OOP la logica dell'automa. <br>
-Prima di commentare il funzionamento generale dell'automa è opportuno elencare, con un breve commento, tutti gli stati di cui è composto:
-
+Lato server è in esecuzione un Thread, denominato **Game**, incaricato di gestire la logica del gioco. Essendo i turni del Poker composti da fasi differenti fra loro è molto intuitivo modellare il match mediante un automa a stati finiti: <br>
+<p align="center">
+<img src="https://github.com/Pool97/Poker/blob/master/state_chart.png" alt=octocat/>
+</p>
+<p>
+Game implementa quindi lo <a href="https://en.wikipedia.org/wiki/State_pattern"> State pattern</a> per integrare in stile OOP la logica dell'automa. <br>
+Nel momento in cui il Server è istanziato viene avviato il Thread e impostato allo stato iniziale *StartGame* per poi essere messo in pausa. Lo stato riprendere a essere eseguito una volta che tutti i giocatori sono intenzionati a iniziare il match.
+Prima di commentare il funzionamento generale dell'automa è opportuno elencare, con un breve commento, tutti gli stati di cui è composto: 
 * _StartGame_: è lo stato iniziale. Si occupa di configurare il match e informare i giocatori che il match può iniziare;
 * _StartTurn_: l'automa si trova in questo stato ogni qualvolta termina un turno. Decreta il vincitore del match, nell'eventualità che ci sia, e in caso contrario aggiorna i blinds, le posizioni dei giocatori e trasmette ad ognuno di essi la nuova mano;
 * _ForcedBets_: si occupa di ritirare i blinds relativi al turno e gli ante ad ogni giocatore;
