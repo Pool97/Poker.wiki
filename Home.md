@@ -10,16 +10,21 @@ Quelle implementate in questo progetto sono la **Fixed Limit**, molto praticata 
 In ogni caso, saranno approfondite nei prossimi paragrafi. 
 
 # Logica server-side
-Lato server è in esecuzione un Thread, denominato Game, incaricato di gestire la logica del gioco. Essendo i turni del Poker composti da fasi differenti fra loro è molto intuitivo modellare il match mediante un automa a stati finiti. <br>
+Lato server è in esecuzione un Thread, denominato **Game**, incaricato di gestire la logica del gioco. Essendo i turni del Poker composti da fasi differenti fra loro è molto intuitivo modellare il match mediante un automa a stati finiti. <br>
 Per tale thread, si è deciso quindi di adottare lo [State pattern](https://en.wikipedia.org/wiki/State_pattern) in modo da integrare in stile OOP la logica dell'automa. <br>
 Prima di commentare il funzionamento generale dell'automa è opportuno elencare, con un breve commento, tutti gli stati di cui è composto:
 
 * _StartGame_: è lo stato iniziale. Si occupa di configurare il match e informare i giocatori che il match può iniziare;
-* _StartTurn_: l'automa si trova in questo stato ogni qualvolta termina un turno. Decreta il vincitore del match, nell'eventualità che ci sia, e in caso contrario aggiorna i blinds, le posizioni dei giocatori e trasmette ad ognuno di essi la nuova mano.
-* _ForcedBets_: si occupa di ritirare i blinds relativi al turno e gli ante ad ogni giocatore
-* _XRound_: la "X" intende raggruppare tutti gli stati dell'automa che si occupano di gestire un giro di puntate. Infatti, a seconda della modalità e della fase del turno, le regole sulle puntate possono variare e l'ereditarietà OOP è indispensabile per tenere a un livello più astratto gli aspetti in comune dei vari stati di Round. 
+* _StartTurn_: l'automa si trova in questo stato ogni qualvolta termina un turno. Decreta il vincitore del match, nell'eventualità che ci sia, e in caso contrario aggiorna i blinds, le posizioni dei giocatori e trasmette ad ognuno di essi la nuova mano;
+* _ForcedBets_: si occupa di ritirare i blinds relativi al turno e gli ante ad ogni giocatore;
+* _XRound_: la "X" intende raggruppare tutti gli stati dell'automa che si occupano di gestire un giro di puntate. Infatti, a seconda della modalità e della fase del turno, le regole sulle puntate possono variare e l'ereditarietà OOP è indispensabile per tenere a un livello più astratto gli aspetti in comune dei vari stati di Round;
+* _Flop_: è lo stato in cui vengono scoperte le prime tre Community Cards;
+* _River_: è lo stato in cui viene scoperta la quarta Community Card;
+* _Turn_ : è lo stato in cui viene scoperta la quinta e ultima Community Card;
+* _Showdown_ : si occupa di stabilire chi è il vincitore del turno, ossia chi ha fatto la miglior combinazione tra le carte della propria mano e le Community Cards;
+* _TurnEnd_ : simboleggia il termine del turno attuale. Vengono trasmessi i nomi dei giocatori che hanno perso il match, se ve ne sono, e vengono restituite al dealer tutte le carte per essere rimescolate. 
 
-
-
-
+Il Game contiene al suo interno un oggetto PokerState, ossia lo stato in cui si trova ad un certo istante l'automa.
+Ogni stato aderisce all'interfaccia PokerState, quindi implementa il metodo goNext che permette di eseguire ciò per cui lo stato è stato progettato e impostare il prossimo stato. <br>
+Quando il metodo termina la propria esecuzione, Game effettua una transizione dallo stato attuale a quello successivo. 
 
